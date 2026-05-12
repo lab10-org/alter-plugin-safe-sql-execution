@@ -1,0 +1,15 @@
+name: safe-sql-execution
+version: 0.1.0
+description: Execute SQL against the Lab10 config database with human-in-the-loop confirmation for risky statements.
+provides_tools:
+  - execute
+requires_env:
+  - name: CONFIG_DB_URL_RO
+    description: Postgres URL for the read-only role (grants SELECT on the configured schema only).
+    secret: true
+  - name: CONFIG_DB_URL_RW
+    description: Postgres URL for the read-write role (grants DML/DDL on the configured schema only). Only used for risky statements after confirmation.
+    secret: true
+  - name: CONFIG_DB_SEARCH_PATH
+    description: Comma-separated search_path applied to every transaction. Defaults to "public".
+    secret: false
